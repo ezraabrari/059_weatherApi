@@ -135,6 +135,78 @@
                 }
             });
         }
+        
+        // Commit 5: Menambahkan fungsi tampilkan cuaca dengan pemisahan section
+        function tampilkanCuaca(data) {
+            const tampilan = document.getElementById('tampilan');
+            
+            const html = `
+                <h2>Hasil Pencarian</h2>
+                
+                <!-- Section 1: Informasi Lokasi -->
+                <div class="section-title">📍 INFORMASI LOKASI</div>
+                <table>
+                    <tr>
+                        <th>Kota</th>
+                        <td>${data.location.name}</td>
+                    </tr>
+                    <tr>
+                        <th>Kecamatan/Region</th>
+                        <td>${data.location.region || '-'}</td>
+                    </tr>
+                    <tr>
+                        <th>Provinsi</th>
+                        <td>${data.location.region || '-'}</td>
+                    </tr>
+                    <tr>
+                        <th>Negara</th>
+                        <td>${data.location.country}</td>
+                    </tr>
+                    <tr>
+                        <th>Latitude</th>
+                        <td>${data.location.lat}°</td>
+                    </tr>
+                    <tr>
+                        <th>Longitude</th>
+                        <td>${data.location.lon}°</td>
+                    </tr>
+                </table>
+                
+                <!-- Section 2: Informasi Cuaca -->
+                <div class="section-title">🌤️ INFORMASI CUACA</div>
+                <table>
+                    <tr>
+                        <th>Kondisi Cuaca</th>
+                        <td>${data.current.condition.text}</td>
+                    </tr>
+                    <tr>
+                        <th>Suhu</th>
+                        <td>${data.current.temp_c}°C</td>
+                    </tr>
+                    <tr>
+                        <th>Kelembaban</th>
+                        <td>${data.current.humidity}%</td>
+                    </tr>
+                    <tr>
+                        <th>Kecepatan Angin</th>
+                        <td>${data.current.wind_kph} km/h</td>
+                    </tr>
+                    <tr>
+                        <th>Tekanan Udara</th>
+                        <td>${data.current.pressure_mb} mb</td>
+                    </tr>
+                </table>
+            `;
+            
+            tampilan.innerHTML = html;
+            tampilan.style.display = 'block';
+        }
+        
+        function tampilkanError(pesan) {
+            const errorDiv = document.getElementById('error');
+            errorDiv.textContent = pesan;
+            errorDiv.style.display = 'block';
+        }
     </script>
 </body>
 </html>
